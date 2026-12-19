@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>GTA Fisterra — Fin del Mundo</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#0b1c26;font-family:"Arial Narrow","Barlow Condensed",system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none}
+#game{position:fixed;inset:0;touch-action:none}
+body.menu #topbtns,body.menu #mission,body.menu #stats,body.menu #mapwrap,body.menu #touch,body.menu #hint{display:none!important}
+#vignette{position:fixed;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse at center,transparent 58%,rgba(4,16,24,.38) 100%)}
+#sources{background:rgba(4,14,20,.88);justify-content:center;overflow-y:auto}
+#sources .panel{max-width:680px;background:rgba(8,24,34,.92);border:1px solid rgba(255,210,63,.5);padding:22px 26px;max-height:92vh;overflow-y:auto}
+#sources h2{font-family:Oswald,"Arial Narrow",Impact,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#ffd23f;margin:14px 0 6px;font-size:20px}
+#sources p,#sources li{font-size:17px;line-height:1.4;color:#e8f2f5}
+#sources a{color:#9fd8e8}
+#sources ul{margin:4px 0;padding-left:20px}
+canvas.webgl{display:block;width:100%;height:100%}
+.hud{position:fixed;z-index:5;pointer-events:none;text-shadow:0 2px 6px rgba(0,0,0,.65)}
+/* top right: money / clock / stars / health — GTA style */
+#stats{top:max(12px,env(safe-area-inset-top));right:16px;text-align:right}
+#clock{font-family:Oswald,"Arial Narrow",Impact,sans-serif;font-size:30px;font-weight:700;letter-spacing:2px;line-height:1}
+#money{font-family:Oswald,"Arial Narrow",Impact,sans-serif;font-size:27px;font-weight:700;color:#7ee787;letter-spacing:1px;line-height:1.15}
+#stars{font-size:24px;letter-spacing:3px;color:rgba(255,255,255,.28);line-height:1.1}
+#stars .on{color:#ffd23f;text-shadow:0 0 10px rgba(255,210,63,.8)}
+#healthwrap{margin-left:auto;width:150px;height:9px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.5);margin-top:5px}
+#health{height:100%;width:100%;background:linear-gradient(90deg,#e33,#ff7b54);transition:width .25s}
+/* mission box top left */
+#mission{top:max(12px,env(safe-area-inset-top));left:14px;max-width:min(340px,62vw);background:rgba(6,18,26,.62);border-left:4px solid #ffd23f;padding:9px 12px 10px;backdrop-filter:blur(3px)}
+#mission .kicker{font-size:13px;letter-spacing:3px;color:#ffd23f;font-weight:700}
+#mission h2{margin:1px 0 2px;font-family:Oswald,"Arial Narrow",Impact,sans-serif;font-size:21px;line-height:1.1;text-transform:uppercase}
+#mission p{margin:0;font-size:16px;line-height:1.25;color:#e8f2f5}
+#mission .dist{margin-top:4px;font-size:15px;color:#9fd8e8;font-weight:600;letter-spacing:1px}
+#mission .timer{color:#ff9d5c}
+/* minimap bottom left */
+#mapwrap{left:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:164px;height:164px;border-radius:50%;border:3px solid rgba(255,255,255,.75);overflow:hidden;box-shadow:0 6px 22px rgba(0,0,0,.55);background:#123}
+#minimap{width:100%;height:100%;display:block}
+#zone{left:0;right:0;bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));text-align:center;font-family:Oswald,"Arial Narrow",Impact,sans-serif;font-size:clamp(28px,6vw,46px);font-weight:700;letter-spacing:4px;text-transform:uppercase;opacity:0;transition:opacity .5s;color:#fff}
+#zone small{display:block;font-size:15px;letter-spacing:5px;color:#ffd23f}
+#toast{left:50%;transform:translateX(-50%);bottom:calc(112px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:rgba(6,18,26,.78);border:1px solid rgba(255,210,63,.55);padding:8px 16px;font-size:18px;font-weight:600;letter-spacing:.4px;opacity:0;transition:opacity .3s;max-width:88vw;text-align:center}
+#speed{right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));text-align:right;display:none}
+#speed b{font-family:Oswald,"Arial Narrow",Impact,sans-serif;font-size:44px;line-height:1}
+#speed span{font-size:15px;letter-spacing:2px;color:#cfe6ec}
+#hint{right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:15px;color:rgba(255,255,255,.85);text-align:right;line-height:1.45}
+#hint b{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:0 6px;border-radius:3px;font-weight:700}
+body.driving #speed{display:block}
+body.driving #hint{display:none}
+@media(pointer:coarse){#hint{display:none}}
+/* touch controls */
+#touch{position:fixed;inset:0;z-index:6;pointer-events:none;display:none}
+body.touch #touch{display:block}
+#joy{position:absolute;left:22px;bottom:calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:118px;height:118px;border-radius:50%;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.35);pointer-events:auto;touch-action:none}
+#joyknob{position:absolute;left:50%;top:50%;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.32);border:2px solid rgba(255,255,255,.6);transform:translate(-50%,-50%)}
+.tbtns{position:absolute;right:16px;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.tbtn{pointer-events:auto;touch-action:none;width:66px;height:66px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:rgba(8,24,34,.55);color:#fff;font-family:Oswald,"Arial Narrow",Impact,sans-serif;font-size:12px;font-weight:700;letter-spacing:.4px;white-space:nowrap;padding:0}
+.tbtn:active,.tbtn.held{background:rgba(255,210,63,.75);color:#14232c}
+.tbtn.big{width:78px;height:78px;background:rgba(255,210,63,.28)}
+.trow{display:flex;gap:10px}
+#topbtns{position:fixed;z-index:7;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:96vw}
+@media(max-width:900px){#topbtns{top:calc(186px + env(safe-area-inset-top,0px));left:0;transform:none;width:100vw;max-width:100vw;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding:2px 8px;scrollbar-width:none}#topbtns::-webkit-scrollbar{display:none}#topbtns button{font-size:11px;padding:0 8px;height:36px;min-width:36px;flex:0 0 auto}}
+#topbtns button{min-width:44px;height:40px;padding:0 12px;border-radius:4px;border:1px solid rgba(255,255,255,.45);background:rgba(6,18,26,.6);color:#fff;font-family:Oswald,"Arial Narrow",Impact,sans-serif;font-weight:700;letter-spacing:1px;cursor:pointer}
+/* overlays */
+.overlay{position:fixed;inset:0;z-index:10;display:flex;align-items:center;padding:20px;background:linear-gradient(90deg,rgba(4,14,20,.82) 0%,rgba(4,14,20,.55) 46%,rgba(4,14,20,.05) 78%)}
+.overlay.hidden{display:none}
+.panel{max-width:520px;width:100%}
+.logo{font-family:Oswald,"Arial Narrow",Impact,sans-serif;line-height:.92;text-transform:uppercase}
+.logo .gta{display:block;font-size:clamp(54px,11vw,96px);font-weight:700;letter-spacing:2px;color:#fff;-webkit-text-stroke:2px #0a0a0a;text-shadow:4px 4px 0 #000}
+.logo .fist{display:block;font-size:clamp(44px,9.5vw,84px);font-weight:700;letter-spacing:6px;color:#ffd23f;-webkit-text-stroke:2px #0a0a0a;text-shadow:4px 4px 0 #000}
+.logo .sub{margin-top:8px;font-size:19px;letter-spacing:5px;color:#bfe6f2;font-weight:600}
+.panel p.lead{font-size:19px;line-height:1.35;color:#eef7fa;max-width:460px;margin:16px 0}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:5px 22px;max-width:460px;font-size:16.5px;color:#d7e9ef;margin:0 0 20px}
+.keys b{color:#ffd23f;font-weight:700}
+.bigbtn{pointer-events:auto;min-height:56px;padding:12px 34px;font-family:Oswald,"Arial Narrow",Impact,sans-serif;font-size:22px;font-weight:700;letter-spacing:3px;text-transform:uppercase;background:#ffd23f;color:#14232c;border:3px solid #0a0a0a;box-shadow:5px 5px 0 #000;cursor:pointer}
+.bigbtn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #000}
+.ghostbtn{margin-left:10px;min-height:56px;padding:12px 20px;font-family:Oswald,"Arial Narrow",Impact,sans-serif;font-size:17px;font-weight:700;letter-spacing:2px;text-transform:uppercase;background:rgba(6,18,26,.6);color:#fff;border:2px solid rgba(255,255,255,.6);cursor:pointer}
+.fine{margin-top:16px;font-size:14.5px;color:rgba(255,255,255,.65);letter-spacing:.4px}
+/* start screen: long intro text scrolls inside its own box so the
+   start button always stays visible and clickable in the viewport */
+#start{align-items:center;overflow:hidden}
+#start .panel{display:flex;flex-direction:column;max-height:calc(100dvh - 40px);min-height:0}
+#start .logo{flex:0 0 auto}
+#start .lead{flex:1 1 auto;min-height:56px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding-right:10px;scrollbar-width:thin;scrollbar-color:#ffd23f rgba(255,255,255,.15)}
+#start .lead::-webkit-scrollbar{width:6px}
+#start .lead::-webkit-scrollbar-thumb{background:#ffd23f;border-radius:3px}
+#start .lead::-webkit-scrollbar-track{background:rgba(255,255,255,.15)}
+#start .keys{flex:0 1 auto;min-height:0;max-height:24dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding-right:10px;margin-bottom:16px;scrollbar-width:thin;scrollbar-color:#ffd23f rgba(255,255,255,.15)}
+#start .keys::-webkit-scrollbar{width:6px}
+#start .keys::-webkit-scrollbar-thumb{background:#ffd23f;border-radius:3px}
+#start .keys::-webkit-scrollbar-track{background:rgba(255,255,255,.15)}
+#btn-start{flex:0 0 auto;position:relative;z-index:2;align-self:flex-start;min-width:min(320px,100%)}
+#btn-start:disabled{opacity:.55;cursor:wait}
+#start .fine{flex:0 0 auto}
+@media(max-width:640px){
+ #start{align-items:stretch;padding-top:max(16px,env(safe-area-inset-top))}
+ #start .panel{max-height:calc(100dvh - 42px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ #start .lead{font-size:16.5px;margin:10px 0}
+ #start .keys{font-size:14px;max-height:20dvh}
+ #btn-start{align-self:stretch;min-height:62px}
+ #start .fine{font-size:13px;margin-top:10px}
+}
+#wasted{background:rgba(20,4,4,.55);justify-content:center;text-align:center}
+#wasted h1{font-family:Oswald,"Arial Narrow",Impact,sans-serif;font-size:clamp(52px,12vw,110px);letter-spacing:14px;margin:0;color:#e33;text-shadow:4px 4px 0 #000;text-transform:uppercase}
+#wasted p{font-size:20px}
+/* weapons / combat / dialogue */
+#weapon{right:16px;bottom:calc(64px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));text-align:right;background:rgba(6,18,26,.62);border:1px solid rgba(255,255,255,.35);padding:7px 12px 8px;min-width:150px}
+#weapon .wname{font-family:Oswald,"Arial Narrow",Impact,sans-serif;font-size:21px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#fff;line-height:1.05}
+#weapon .wammo{font-size:17px;color:#ffd23f;font-weight:700;letter-spacing:1px}
+#weapon .wslots{font-size:12.5px;color:rgba(255,255,255,.72);letter-spacing:1px;margin-top:2px}
+#weapon .wslots b{color:#14232c;background:#ffd23f;padding:0 4px;border-radius:2px}
+#weapon .wslots span{margin-left:5px}
+#weapon .wslots span.locked{opacity:.38}
+body.driving #weapon{display:none}
+body.menu #weapon,body.menu #crosshair,body.menu #dialog{display:none!important}
+#crosshair{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;pointer-events:none;width:22px;height:22px;display:none}
+#crosshair:before,#crosshair:after{content:"";position:absolute;background:rgba(255,255,255,.92);box-shadow:0 0 4px #000}
+#crosshair:before{left:50%;top:0;width:2px;height:100%;transform:translateX(-50%)}
+#crosshair:after{top:50%;left:0;height:2px;width:100%;transform:translateY(-50%)}
+#crosshair .dot{position:absolute;left:50%;top:50%;width:4px;height:4px;border-radius:50%;background:#ffd23f;transform:translate(-50%,-50%)}
+#hitmarker{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) rotate(45deg);z-index:6;pointer-events:none;width:26px;height:26px;opacity:0}
+#hitmarker:before,#hitmarker:after{content:"";position:absolute;background:#ff5544;box-shadow:0 0 6px #000}
+#hitmarker:before{left:50%;top:0;width:3px;height:100%;transform:translateX(-50%)}
+#hitmarker:after{top:50%;left:0;height:3px;width:100%;transform:translateY(-50%)}
+#dialog{position:fixed;z-index:8;left:50%;transform:translateX(-50%);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:min(660px,94vw);background:rgba(6,18,26,.9);border:1px solid rgba(255,210,63,.65);border-top:4px solid #ffd23f;padding:12px 16px 14px;display:none;box-shadow:0 10px 34px rgba(0,0,0,.55)}
+#dialog.open{display:block}
+#dialog .dname{font-family:Oswald,"Arial Narrow",Impact,sans-serif;font-size:20px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#ffd23f}
+#dialog .drole{font-size:14px;color:#9fd8e8;letter-spacing:1px;margin-left:8px;text-transform:uppercase}
+#dialog .dtext{font-size:18.5px;line-height:1.35;color:#eef7fa;margin:5px 0 11px;min-height:25px}
+#dialog .dchoices{display:flex;flex-wrap:wrap;gap:8px}
+#dialog .dchoices button{pointer-events:auto;min-height:44px;padding:8px 14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.5);color:#fff;font-family:inherit;font-size:16.5px;font-weight:600;cursor:pointer;text-align:left}
+#dialog .dchoices button:hover,#dialog .dchoices button:active{background:#ffd23f;color:#14232c;border-color:#ffd23f}
+#dialog .dchoices button b{color:#ffd23f;margin-right:6px}
+#dialog .dchoices button:hover b{color:#14232c}
+#dialog .dhint{font-size:13px;color:rgba(255,255,255,.55);margin-top:8px;letter-spacing:.5px}
+@media(pointer:coarse){#dialog{bottom:calc(330px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-height:44vh;overflow-y:auto}#weapon{bottom:auto;top:calc(238px + env(safe-area-inset-top,0px));right:10px;min-width:0;max-width:52vw;padding:5px 9px}#weapon .wname{font-size:16px}#weapon .wammo{font-size:13px}#weapon .wslots{font-size:10px;line-height:1.6}}
+@media(max-width:640px){
+ #mapwrap{width:118px;height:118px}
+ #mission{max-width:56vw;padding:7px 9px}
+ #mission h2{font-size:17px}#mission p{font-size:14.5px}
+ #clock{font-size:23px}#money{font-size:21px}#stars{font-size:18px}
+ #healthwrap{width:104px}
+ #joy{bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .keys{grid-template-columns:1fr 1fr;font-size:15px}
+ .overlay{align-items:flex-end;padding-bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(0deg,rgba(4,14,20,.88) 30%,rgba(4,14,20,.15) 80%)}
+ #speed b{font-size:34px}
+ body.driving #speed{bottom:calc(292px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+</style>
+</head>
+<body>
+<div id="game"></div>
+<div id="vignette"></div>
+
+<div class="hud" id="mission">
+  <div class="kicker" id="m-kicker">MISSION</div>
+  <h2 id="m-title">Willkommen in Fisterra</h2>
+  <p id="m-desc">Drücke auf Start.</p>
+  <div class="dist" id="m-dist"></div>
+</div>
+
+<div class="hud" id="stats">
+  <div id="clock">13:06</div>
+  <div id="money">00000150 €</div>
+  <div id="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+  <div id="healthwrap"><div id="health"></div></div>
+</div>
+
+<div class="hud" id="mapwrap"><canvas id="minimap" width="328" height="328"></canvas></div>
+<div class="hud" id="zone"></div>
+<div class="hud" id="toast"></div>
+<div class="hud" id="speed"><b id="kmh">0</b> <span>KM/H</span></div>
+<div class="hud" id="hint">
+  <b>W A S D</b> bewegen &nbsp;<b>Shift</b> rennen &nbsp;<b>Leertaste</b> springen<br>
+  <b>T</b> mit NPC reden &nbsp;<b>Klick / V</b> schlagen · schießen &nbsp;<b>Q / 1–4</b> Waffe &nbsp;<b>R</b> nachladen &nbsp;<b>B</b> blocken<br>
+  <b>E/F</b> Auto · bestellen · Muschel aufheben &nbsp;<b>G</b> Muschel werfen &nbsp;<b>M</b> Schnellreise &nbsp;<b>J</b> Tagebuch &nbsp;<b>H</b> Hupe &nbsp;<b>C</b> Kamera
+</div>
+<div class="hud" id="weapon">
+  <div class="wname" id="w-name">Fäuste</div>
+  <div class="wammo" id="w-ammo">—</div>
+  <div class="wslots" id="w-slots"></div>
+</div>
+<div id="crosshair"><span class="dot"></span></div>
+<div id="hitmarker"></div>
+<div id="dialog" role="dialog" aria-label="NPC-Dialog">
+  <div><span class="dname" id="d-name"></span><span class="drole" id="d-role"></span></div>
+  <div class="dtext" id="d-text"></div>
+  <div class="dchoices" id="d-choices"></div>
+  <div class="dhint">Antwort antippen oder Taste 1–4 · T / Esc beendet das Gespräch</div>
+</div>
+
+<div id="topbtns">
+  <button id="btn-sound" aria-label="Ton an oder aus">TON AN</button>
+  <button id="btn-vol" aria-label="Lautstärke">VOL 100%</button>
+  <button id="btn-preview" aria-label="Offline-Vorschau Grafikstudie">VORSCHAU</button>
+  <button id="btn-cam" aria-label="Kamera wechseln">KAMERA</button>
+  <button id="btn-lang" aria-label="Sprache">DE</button>
+  <button id="btn-weather" aria-label="Wetter wechseln">WETTER</button>
+  <button id="btn-peace" aria-label="Friedlicher Modus">FRIEDLICH: AN</button>
+  <button id="btn-travel" aria-label="Schnellreise">REISE (M)</button>
+  <button id="btn-scenemap" aria-label="Szenen-Karte">SZENEN-KARTE</button>
+  <button id="btn-journal" aria-label="Missionen und Aktivitäten">TAGEBUCH (J)</button>
+  <button id="btn-quality" aria-label="Grafikqualität">GRAFIK: MITTEL</button>
+  <button id="btn-sources" aria-label="Quellen und Detailgrad">QUELLEN</button>
+  <button id="btn-pause" aria-label="Pause">II</button>
+</div>
+
+<div class="overlay" id="previewPanel" style="display:none">
+  <div class="panel" style="max-width:640px;text-align:left">
+    <h2 style="margin:0 0 8px">Offline-Vorschau: Grafikstudie</h2>
+    <p>Separate, spielbare Vorschau. Das bestehende Spiel bleibt unverändert, bis du <b>Nachher</b> wählst. Vorher/Nachher wechseln nur Materialien und Licht — die Kamera bleibt exakt gleich stehen.</p>
+    <p><b>Google Flow / Nano Banana 3:</b> Nach Lars' eigener Anmeldung wurden drei Entwürfe erstellt, jede Generierung 0 Guthabenpunkte (Guthaben unverändert 250), keine Referenzfotos oder Personen hochgeladen, kein Kauf/Abo/API-Schlüssel, keine Gemini-API, nichts veröffentlicht. Die optimierten Bilder liegen als lokale Assets in dieser Vorschau. Flow-Entwürfe sind <b>keine Belege</b> für reale Gebäude.</p>
+    <p><b>Belegt:</b> blau bemalte Blumen-Fassade und rote Schrift der World Family Bar (bleibt lokal modelliert), Titanic-Tanzfläche mit Unterwasserwand, Granit und Galerías in der Altstadt.<br>
+    <b>Angenähert:</b> gealterter Küstenputz an den Bar-Seitenwänden, nasses Granit-Pflaster an Plaza und Kreuzung, blau-violette Lichtstimmung am Pub Titanic.<br>
+    <b>Offen:</b> Bild-für-Bild-Videoabgleich, FPS auf echten Geräten, echte Fotos für einzelne Szenen. Details in GRAFIK-REFERENZEN.md.</p>
+    <p id="previewFps" style="font-family:monospace">FPS: – · Draw-Calls: –</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button id="btn-before" style="min-height:44px;padding:0 18px;font-weight:700">VORHER</button>
+      <button id="btn-after" style="min-height:44px;padding:0 18px;font-weight:700">NACHHER</button>
+      <button id="btn-preview-close" style="min-height:44px;padding:0 18px;font-weight:700">SCHLIESSEN &amp; SPIELEN</button>
+    </div>
+  </div>
+</div>
+
+<div id="touch">
+  <div id="joy"><div id="joyknob"></div></div>
+  <div class="tbtns">
+    <div class="trow"><button class="tbtn" id="t-talk">REDEN</button><button class="tbtn" id="t-weapon">WAFFE</button></div>
+    <div class="trow"><button class="tbtn" id="t-block">BLOCK</button><button class="tbtn big" id="t-fight">KAMPF</button></div>
+    <div class="trow"><button class="tbtn" id="t-horn">HUPE</button><button class="tbtn big" id="t-action">AKTION</button></div>
+    <div class="trow"><button class="tbtn" id="t-run">RENNEN</button><button class="tbtn big" id="t-jump">SPRINGEN</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="start">
+  <div class="panel">
+    <div class="logo"><span class="gta">GTA</span><span class="fist">Fisterra</span>
+      <div class="sub">FIN DEL MUNDO · GALICIEN</div></div>
+    <p class="lead">Open World am Ende der Welt — jetzt auf Basis der Fisterra-3D-Karte: <b>alle 1.727 echten Gebäude stehen an ihrer echten Stelle</b> (Kataster-Grundrisse, Dachfarben aus dem amtlichen Luftbild), dazu echtes Straßennetz, echte Küstenlinie und Strände im Maßstab 1:1. Hafen, Altstadt, Strand von Langosteira und der Leuchtturm am Cabo Fisterra sind 3 km Estrada do Faro entfernt — Schnellreise mit M. Sammle Jakobsmuscheln, fahre Rennen gegen die Uhr — im friedlichen Mareas-Modus (GTA-Modus mit Polizei ist zuschaltbar). Bars und Restaurants sind betretbar: World Family Bar, Etel&amp;Pan, O Centolo, La Bayonnaise und mehr. Am Strand brechen die Wellen und laufen im Sand aus — deine Fußspuren bleiben, bis die nächste Welle sie wegwäscht, und Muscheln kannst du aufheben und werfen. Dazu Möwen, Hobbyangler am Pier, Fischer beim Laden, ein einlaufendes Fischerboot, Pilgerbusse, ein Mann mit Zylinder und zwei Eseln — und am Ortseingang Cruz de Baixar macht die Guardia Civil Tráfico Alkoholkontrollen. Neu: Sprich mit NPCs (T) — Pilger, Fischer, Guardia Civil und Türsteher haben eigene Dialoge mit Antworten und Folgen. Waffen liegen in der Welt (orange Punkte auf der Minimap): Baseballschläger, Pistole und Jagdflinte einsammeln, mit Q wechseln, klicken/V zum Schlagen und Schießen, B zum Blocken. Wer Ärger macht, schaltet den GTA-Modus mit Polizei ein — Zeugen fliehen, Mutige prügeln zurück. <b>Neu im Detail-Upgrade:</b> Büsche, Wiesen, Pflanzen und Bäume auf den echten Grünflächen, Hecken und Blumenbeete, Fassaden mit Balkonen, Markisen, Klimaanlagen und Geranien, Straßen mit Gehwegen, Bordsteinen, Zebrastreifen, Schildern und Gullys — plus der <b>Campingplatz vor der World Family Bar</b> mit Zelten, Campern, Rezeption und Feuerstelle und die ausgebaute <b>Monbus-Bushaltestelle</b> mit Wartefläche, Fahrplan-Stele und BUS-Markierung.</p>
+    <div class="keys">
+      <span><b>WASD / Joystick</b> bewegen</span><span><b>E / AKTION</b> Auto fahren</span>
+      <span><b>Shift</b> rennen</span><span><b>Leertaste</b> springen / Bremse</span>
+      <span><b>T / REDEN</b> NPC-Dialog</span><span><b>Klick / V / KAMPF</b> schlagen &amp; schießen</span>
+      <span><b>Q / 1–4 / WAFFE</b> Waffe wechseln</span><span><b>R</b> nachladen · <b>B / BLOCK</b> blocken</span>
+      <span><b>Maus ziehen</b> Kamera</span><span><b>F / E</b> bestellen &amp; reden</span><span><b>H</b> Hupe · <b>C</b> Kamera</span><span><b>F</b> Muschel aufheben · <b>G</b> werfen</span><span><b>QUELLEN</b> Belegt vs. stilisiert</span><span><b>SZENEN-KARTE</b> Straßen-Karte &amp; Ansichten</span>
+    </div>
+    <button class="bigbtn" id="btn-start" disabled>Welt lädt …</button>
+    <div class="fine">Fan-Hommage an Fisterra (15155) — kein offizielles GTA-Spiel und kein AAA-Titel. Gebäude, Straßen und Küste sind echt (Kataster + OpenStreetMap + Luftbild-Dächer); Fassaden, Innenräume und Leben sind stilisiert. Details unter QUELLEN.</div>
+  </div>
+</div>
+
+<div class="overlay hidden" id="sources">
+  <div class="panel">
+    <div class="logo"><span class="fist" style="font-size:clamp(32px,7vw,52px)">Quellen &amp; Detailgrad</span></div>
+    <h2>Echte Karte: Basis ist die Fisterra-3D-Karte (19.12.2026)</h2>
+    <p>Die Welt ist jetzt die echte Karte aus der 3D-Karte, Maßstab <b>1 Einheit = 1 Meter</b>, keine Komprimierung mehr: <b>alle 1.727 Gebäude</b> (4.563 Kataster-Gebäudeteile, spanisches Kataster INSPIRE, ergänzt um OpenStreetMap) stehen mit ihrem echten Grundriss an ihrer echten Position — von Langosteira bis zum Kap, 3,3 × 5,4 km. Die <b>Dachfarben</b> jedes Gebäudes sind aus dem amtlichen Luftbild gesampelt (PNOA/IGN, Flug Aug.–Okt. 2023, 0,15 m, CC BY 4.0) — Google-Satellitenbilder wurden aus Lizenzgründen <b>nicht</b> kopiert, das Luftbild zeigt dieselben echten Dächer. <b>Straßennetz, Küstenlinie, Strände, Piers und Wellenbrecher</b> stammen aus OpenStreetMap (© OpenStreetMap-Mitwirkende, ODbL 1.0, abgerufen 19.12.2026), inklusive Avenida da Coruña, Rúa Real, Paseo da Ribeira und der Estrada do Faro zum Leuchtturm. Die Hauptroute Langosteira → Altstadt → Kap ist 5,5 km lang; Verkehr, Bus, Radfahrer und Kontrolle laufen auf ihr. Betretbare Bars, Kirche, Castillo, Leuchtturm, Lonja und Farmacia stehen als modellierte Häuser auf ihrem echten Grundstück und ersetzen dort den Kataster-Körper.</p>
+    <p><b>Ehrlich bleibt:</b> Gebäudehöhe ist eine Schätzung (Geschosse × 3 m, keine Vermessung). Fassadenfarben und Fenster sind eine neutrale Annahme — von oben sieht man keine Fassade. Die Dachneigung ist angenähert (Ziegel-/Schieferdächer steigen zur Mitte an, Flachdächer bleiben flach). Das Gelände ist im bebauten Gebiet flach gelegt, damit jedes Haus auf seinem Grundriss steht; Monte Facho und Kap-Hügel sind Sicht-Kulisse, keine Höhenmessung. Innenräume der Bars, das Leben auf den Straßen, Waffenverstecke und Dialoge sind Rekonstruktion bzw. Spiel-Design. Die genaue Position von La Bayonnaise 1803, Casa do Porto und dem Km-0-Stein ist angenähert. World Family Bar steht jetzt dort, wo 3D-Karte und OSM sie verorten (Avenida da Coruña, 42.9113, -9.2638).</p>
+    <h2>Abgleich mit deinen Videos: was anders war, was jetzt angepasst ist</h2>
+    <p>Dein Vergleich stimmte: Im Spiel fehlten sichtbare Schatten, die Häuser standen freistehend mit riesigen Pyramiden­dächern und gleicher Fassade auf allen Seiten. Nach den Video-Beschreibungen und den Foto-/Textquellen unten stehen sie im echten Fisterra als geschlossene Reihen an der Straße, 2–4 Geschosse, satte Farben und Granit, gläserne Galerías, Sattel-/Walmdächer mit roten Hohlziegeln, Gesims, Steinsockel, Schornsteine, blaue Markisen am Hafen. Genau das ist jetzt nachgebaut: echtes Sonnenlicht mit korrektem Sonnenlauf (Ost über dem Hafen, mittags Süd, abends West über dem Atlantik, Start 13:06 Uhr wie im hellen Drohnenlicht), sichtbare Sonnenscheibe, Schatten in jeder Grafikstufe an (1536er Shadow-Map, dunkle Schatten durch wenig Fülllicht), Ziegel-Textur mit Mörtelfugen an Schornsteinen und Gartenmauern, Holzmaserung an Balken, Bänken, Kisten und Bootsdecks, Segeltuch-Webstruktur an Markisen, Marktständen und Segeln — und rund 8.000 einzelne Grashalme auf Hügeln, Kap und Dünenrändern, die sich im Wind bewegen (Böen laufen über die Wiesen). Fronten sind zur Straße ausgerichtet und aneinander gebaut, Rück-/Seitenwände sind schlichter, Dächer sind Ziegel-Satteldächer mit Überstand. Seit dem Echt-Karten-Umbau (oben) ist jedes Wohnhaus ein echter Kataster-Grundriss mit Luftbild-Dach; nur Fassade und Höhe bleiben Annahme. Von zwei Videos lagen nur die Beschreibungen vor (YouTube HTTP 429), keine Bild-für-Bild-Analyse.</p>
+    <ul>
+      <li><a href="https://youtu.be/vdkbSkDZ4fY" target="_blank" rel="noopener">Fisterra 4K – The end of the world</a> (PintandoRecuerdos): laut Beschreibung Drohnenansichten von Fisterra; Lichtweite des Faro laut Beschreibung 65 km.</li>
+      <li><a href="https://youtu.be/0rYLy7-9Xlg" target="_blank" rel="noopener">Explorando la BELLEZA de FISTERRA</a>: laut Beschreibung enge Gassen, traditionelle Häuser, Fischereihafen, Märkte und Meeresfrüchte-Küche (Pulpo, Empanadas, Percebes).</li>
+      <li><a href="https://youtu.be/UmhzIAS0IwU" target="_blank" rel="noopener">Drittes Video</a>: beim Bau nicht abrufbar (YouTube antwortete mit HTTP 429) — daraus wurde nichts übernommen und nichts erfunden.</li>
+    </ul>
+    <h2>Ansichten-Abgleich mit dem Video (vdkbSkDZ4fY)</h2>
+    <p>Das Video selbst ist hier weiterhin per YouTube-Bot-Sperre blockiert (erneut geprüft am 17.12.2026: „Sign in to confirm you're not a bot“) — ein Bild-für-Bild-Vergleich jeder Einstellung ist damit <b>nicht</b> möglich und wird nicht behauptet. Abgeglichen wurden die Ansichten, die Beschreibung und Fotoquellen belegen, jeweils mit der passenden Kamera im Spiel (SZENEN-KARTE, „Video-Panorama“):</p>
+    <ul>
+      <li><b>Hafen &amp; Häuserfront (Drohne, Blick West):</b> helles Tageslicht statt Nachmittagswäsche, Ost-/Südfronten sonnenbeschienen, dunkle Schatten, blaue Markisen, Galerías, rote Ziegeldächer, dichte Bootsflotte, Lonja, Monte Facho dahinter — angepasst.</li>
+      <li><b>Altstadt als Amphitheater:</b> geschlossene Reihen, die den Hang hinauf höher werden, satte Putzfarben plus Granit, Ziegel-Schornsteine, Holzbalken über den Läden — angepasst.</li>
+      <li><b>Leuchtturm &amp; Kap:</b> weißer Turm mit rotem Band, Km 0,00, grüne Kuppe mit windbewegtem Gras, Felsen und Brandung — angepasst.</li>
+      <li><b>Langosteira-Strand:</b> heller Sandbogen, türkises Wasser mit Sonnenglitzern, Palmen, Dünengras an den Rändern — angepasst.</li>
+      <li><b>Grüne Hügel / Monte Facho:</b> sattes Grün, Sendemast, Graswiesen mit Böen — angepasst.</li>
+      <li><b>Ungeprüft:</b> alle Einstellungen, die nur im blockierten Video zu sehen wären, sowie Fassaden-Details einzelner Wohnhäuser. Grundrisse und Straßenverläufe sind seit dem Umbau echte Kataster-/OSM-Daten.</li>
+    </ul>
+    <h2>Aus Fotos &amp; Quellen belegt und nachgebaut</h2>
+    <ul>
+      <li><b>World Family Bar</b> (Avda. da Coruña 63): knallblau bemaltes Erdgeschoss mit Blumen-/Blatt-Mural in Grün, Pink und Gelb, rote Schrift „la Familia del Mundo / World Family“, zentraler Rundbogen-Eingang mit „PILGRIM ASSOCIATION · Café-Bar“, Jakobsmuschel-Mural mit „The Real Camino Starts At The End“, Kreidetafel, „SELLO AQUÍ“-Schild, Topfpflanzen; oben drei Fenster mit weißen Vorhängen, weißes Balkongeländer. Innen: Mosaikdecke, Wand-/Deckenmalereien, warmes Licht, eklektischer Hippie-Stil, Live-Musik/Klavier, vegane Burger, Poke Bowl, Falafel.</li>
+      <li><b>Etel&amp;Pan</b> (Praza da Constitución 10): schmalstes Haus am Platz, winzige Theke unten, Wände voller handwerklicher Konserven und Marmeladen aus Galicien, oben nur zwei Tische plus Fensterbar mit drei Plätzen, Holztische, schwarze Stühle, Pendelleuchten mit blanken Birnen; bekannt für Burger mit lokalen Zutaten (z. B. „Caneliñas“ mit Makrele).</li>
+      <li><b>La Bayonnaise 1803</b>: innen wie eine alte Galeone, klein, Terrasse mit Blick auf Strand und Castillo.</li>
+      <li><b>O Centolo, Arco da Vella, O Pirata, Lecer, Tira do Cordel</b>: reale Lokale am Hafen bzw. in der Altstadt; Meeresfrüchte, Terrassen, Hafenblick; Tira do Cordel seit 1989, Lubina a la brasa als Markenzeichen.</li>
+      <li><b>Ort</b>: Häuser steigen wie ein Amphitheater über dem Hafen auf, bunte Fassaden (Weiß, Blau, Orange, Rot, Gelb), Terrakotta-Dächer, gläserne galicische Galerías, blaue Markisen an der Uferpromenade, moderne Lonja aus Glas/Metall/Aluminium, 600 m Wellenbrecher, farbige Fischerboote, Netze und Oktopus-Reusen (Nasas), Casa do Porto als mittelalterlicher Steinturm mit drei Rundbögen und Zinnen, Monumento al Emigrante, Cruz de Baixar, dichte bunte Fischerboot-Flotte, Parkreihe an der Kaimauer, Sendemast auf dem Monte Facho.</li>
+    </ul>
+    <h2>Neue Lebens-Szenen (deine Vorgaben, ehrlich eingeordnet)</h2>
+    <p>Gebaut wurde aus einer vorher geschriebenen Straßen-Karte (jedes geparkte Auto, jede Tür, jede Lampe mit Position; im Spiel über SZENEN-KARTE, im Projekt als SCENE_MAP.md): Wellen, die vor Langosteira und der Ribeira brechen und sanft im Sand auslaufen, nasser Sandstreifen, Fußspuren, die bleiben, bis der Auslauf sie erreicht, aufhebbare und werfbare Muscheln (F/G, Platsch im Wasser), Möwen im Flug (Gleitphasen, Kurvenlage) und sitzend auf Pollern, Wellenbrecher und Masten, Hobbyangler an Kaimauer, Holzpier Ribeira und Wellenbrecher (auswerfen, einholen, Fisch), Fischer, die Boote be- und entladen (Träger, Deckhand, Hafenkran mit Netz), ein Fischerboot, das mit Kielwasser und Hupe einläuft, entlädt und wieder ausfährt, Pilger-/Touristenbusse an der Parada (aussteigen, zum Hafen fotografieren, zur World Family Bar; nächste Runde einsteigen Richtung Santiago), ein Mann mit Zylinder, der zwei Esel an der Leine durch Fisterra führt, und eine Alkoholkontrolle der Guardia Civil Tráfico am Ortseingang Cruz de Baixar mit Kegeln, Patrouille, blasendem Fahrer und Verkehr, der angehalten und durchgewunken wird — fährst du langsam durch, wirst du getestet (0,0 ‰), rast du durch, gibt es Ärger. Dazu eine Runde Politur: Ziegel-Textur feiner (Farbvariation, Chips, dunklere Fugen) und Schnee als Wetterstufe (Knopf WETTER) mit weißer Decke auf Dächern, Mauern und Hügeln — in Fisterra selten, hier als Option. Ehrlich: Esel-Mann, Kontrolle und Bus-Szenen sind deine inszenierten Vorgaben, keine dokumentierten Originale aus den Videos; das Video selbst bleibt hier per YouTube-Bot-Sperre unabspielbar, der Abgleich läuft weiter über Beschreibung und Fotoquellen.</p>
+    <h2>Figuren, Bewegung &amp; Physik (Detail-Runde)</h2>
+    <p>Die Figuren sind keine Bauklötze mehr: runder Oberkörper mit Schultern, Hals, Kopf mit Augen, Brauen, Nase, Mund, Ohren und Haaren oder Kappe, Arme mit Ellbogen und Händen, Beine mit Knien, Socken und Schuhen, Kleidung mit Falten-Textur; Pilger mit Rucksack, Isomatte, Muschel und Stab. Esel, Möwen (zweiteilige Flügel, Spitzen hängen dem Flügelschlag nach, Gleitphasen), Katzen, Autos (Rundungen, Spiegel, Griffe, Kennzeichen, Felgen mit Speichen), Bus und Boote sind entsprechend feiner modelliert. Bewegungen sind interpoliert und physikalisch plausibel: Gehen mit Armschwung, Kniebeugung, Gewichtsverlagerung, Kopfstabilisierung, Beschleunigung und Abbremsen mit Reibung; Fahrzeuge mit Trägheit, Luftwiderstand, Bremsweg, lenkgeschwindigkeitsabhängigem Einschlag, Reifen-Grip und Drift mit Handbremse, Federung (Nicken beim Bremsen, Wanken in Kurven); Boote mit Auftrieb aus derselben Dünung, die das Meer zeichnet, Rollen und Nicken mit Trägheit, Bugwelle und Kielwasser; Muschelwurf mit Schwerkraft, Luftwiderstand, Abpraller und Auslaufen; Wellen mit Brandung, Auslauf und nassem Sand. Ehrlich bleibt: Das ist stilisierte Browser-3D-Grafik mit prozeduralen Modellen, kein Fotorealismus und kein AAA — aber sichtbar feiner und geschmeidiger als die Bauklotz-Version.</p>
+    <h2>Detail, Charaktere, Sound &amp; Bug-Härtung (Maximal-Runde)</h2>
+    <p>Figuren unterscheiden sich jetzt einzeln: Größe, Körperbau, Haut- und Haarfarbe, Frisuren (Dutt, lang, Glatze, Irokese, grau), Sonnenbrille, Tasche, Schal, Uhr, Rucksack, Pilgerstab und Muschel. Bewegungen je Charakter: hüpfendes Kind an der Plaza mit Landung, schwankender Einheimischer zwischen Bar und Bank (harmlos, stützt sich zwischendurch ab), Ältere mit Stock, eiliges Gehen, Schlendern mit Pausen, Pilger mit Rucksack-Gewichtsverlagerung, Paar an der Promenade, Kinder am Strand, redende Leute am Hafen mit Gesten, Blinzeln/Atmung über Kopf- und Brustbewegung im Stand. Fahrzeuge: Kleinwagen, Kombi, SUV mit Ersatzrad, Transporter mit Fisch-Aufschrift, Pickup mit Ladung, viele Farben, Dachreling, Spiegel, Kennzeichen, Felgen; dazu Fahrräder und ein Radfahrer mit Klingel, Roller, Bus, Fischer- und Segelboote. Bugs gehärtet: Boote liegen nur im Wasser (nicht mehr im Beton der Kaimauer), Häuser haben orientierte Kollisionsboxen statt Kreisen, Türen nur durch Öffnungen, Anti-Stuck-Gleiten entlang Wänden, Bodenhöhe am Kai und Pier korrekt, Wassergrenze plausibel, Aussteigen sucht einen freien Platz, Kamera kollidiert nicht mehr mit Wänden und bleibt über dem Boden. Sicht: gedämpftes Ziehen mit Trägheit, Pinch- und Mausrad-Zoom, FOV bei Fahrt. Effekte: Regenspritzer, Sandstaub, Möwenfeder, Lampen-Glow nachts, Nebel, Reflexionen auf Wasser/Glas/Lack. Sound: prozedurales Meer mit Wellenschwellen, Wind, Möwenrufe, Hafen, Regen, Bar-Ambiente mit Gläserklirren, Schritte je Untergrund (Sand, Stein, Holz, Asphalt), Fahrradklingel, Bus- und Bootsgeräusche, räumlich nach Entfernung/Richtung, Lautstärke-Knopf VOL plus TON an/aus. Gespräche laufen über die Sprachausgabe deines Browsers mit unterschiedlichen Tonhöhen und spanischen/englischen Sätzen plus Untertiteln — ehrlich: Das sind Geräte-Stimmen, keine echten Personen und keine Studio-Synchronisation; Qualität hängt vom Gerät ab.</p>
+    <p><b>Offline-Vorschau (Knopf VORSCHAU):</b> separate spielbare Grafikstudie mit Vorher/Nachher bei identischer Kamera und FPS-Anzeige. Google Flow / Nano Banana 3: Nach Lars' eigener Anmeldung wurden drei Entwürfe erstellt (je 0 Guthabenpunkte, Guthaben unverändert 250, keine Uploads von Referenzfotos/Personen, kein Kauf/Abo/API-Schlüssel, keine Gemini-API, nichts veröffentlicht) und als optimierte lokale Assets integriert: gealterter Küstenputz an den Seitenwänden der World Family Bar (die belegte bemalte Fassade bleibt lokal modelliert), Granit und nasses Pflaster an Plaza und Kreuzungen, blau-violette Lichtstudie als Wandbild und Licht im Pub Titanic. Flow-Entwürfe sind keine Belege für reale Gebäude. Belegt / angenähert / offen steht in GRAFIK-REFERENZEN.md im Build-Ordner und im Vorschau-Panel. Die bestehende Fisterra.html bleibt unverändert, nichts wurde veröffentlicht.</p>
+    <p><b>Kartenabgleich (Stand 19.12.2026):</b> Die frühere komprimierte Handkarte (ca. 1:6) ist ersetzt. Basis ist jetzt die Fisterra-3D-Karte: alle 1.727 Gebäude als Kataster-Grundrisse an echter Position, Dachfarben aus dem PNOA-Luftbild 2023, Straßen/Küste/Strände/Piers aus OpenStreetMap, Maßstab 1:1. Keine Google-Bilder als Texturen kopiert. Annahmen bleiben Höhe (Geschosse × 3 m), Fassaden, Dachneigung und flaches Gelände im Ortsgebiet — siehe Abschnitt „Echte Karte“ oben.</p>
+    <h2>Waffen, Prügeleien &amp; NPC-Dialoge (neu, Eva-Build 19.12.2026)</h2>
+    <p>Jetzt spielbar: <b>Dialoge</b> mit T / REDEN (oder F ohne andere Aktion) — jeder Fußgänger hat Name und Rolle, dazu sechs feste Figuren mit eigenen Gesprächen: Lucía (Pilgerin, World Family Bar), María (Lonja), Xosé (Fischer, Pier Ribeira), Andrés (Guardia Civil, Kontrolle — Bußgeld zahlen löscht Sterne), Carmen (Mercado) und Roi (Türsteher Pub Titanic). Antworten haben Folgen: Geld, Heilung, Tipps zu Waffenverstecken, Sterne löschen — oder provozieren. <b>Waffen</b> liegen in der Welt und leuchten orange auf der Minimap: Baseballschläger (Hafen, Titanic, Castillo), Pistole (Castillo, hinter der Lonja), Jagdflinte (Cabo-Weg, Langosteira), dazu Munition und Bocadillos. Einsammeln durch Darüberlaufen, Q / 1–4 / WAFFE wechselt, Klick / V / KAMPF schlägt oder schießt, R lädt nach, B / BLOCK blockt. <b>Prügeleien:</b> NPCs haben Leben, taumeln, fliehen oder schlagen zurück; Zeugen rennen weg, wer zu Boden geht, lässt Geld fallen und steht später wieder auf. Der erste Angriff auf eine Person schaltet den friedlichen Modus aus und die Polizei ein (Sterne). Ehrlich: stilisierte Browser-Action, keine Blut-Effekte, keine vermessenen Originale — Waffenorte sind Spiel-Design, keine Belege.</p>
+    <h2>Satelliten-Detail: Vegetation, Fassaden, Straßen, Camping, Bushaltestelle (19.12.2026)</h2>
+<p><b>Was neu ist:</b> Büsche, Hecken, Blumenbeete, Wiesen mit Wildblumen und Grasbüscheln, Laubbäume an Straßen und in Gärten, Kiefernwald am Monte Facho, am Kap und hinter Mar de Fóra, Dünengestrüpp an Langosteira — platziert auf den echten Grünflächen (OpenStreetMap) und entlang des echten Straßennetzes, nicht in Häusern, Straßen oder am Strand. Fassaden der 1.727 echten Gebäude haben jetzt Fensterläden, Geranienkästen, Klimaanlagen und Regenrinnen in der Textur plus echte 3D-Balkone mit Geländern, Markisen, Haustüren, Schornsteine, Solarpanels und Antennen an den straßenseitigen Wänden. Straßen haben Asphalt mit Rissen und Flicken, Gehwege aus Granitplatten mit Bordstein, weiße Randlinien, Zebrastreifen mit Haltelinien, Kanaldeckel, Gullyroste, Poller, Mülleimer, Bänke, Pflanzkübel, Wegweiser (Santiago / Cabo Fisterra / Porto), Tempo-30- und Fußgänger-Schilder. Vor der World Family Bar liegt jetzt der <b>Campingplatz</b> auf der Wiese zwischen Avenida und Strand: Hecken- und Zaungrenze mit Eingangstor gegenüber der Bar, Schotter-Stellplätze mit Stromsäulen, Zelte mit Abspannleinen, Camper und Wohnwagen mit Markisen, Rezeption, Sanitärblock (WC/Duschen), Picknicktische, Feuerstelle, Lichterketten, Wäscheleine, Surfbretter und Fahrräder. Die <b>Bushaltestelle (Monbus-Parada)</b> hat eine gepflasterte Wartefläche mit taktilem Leitstreifen, Bordstein, Seitenverglasung, Fahrplan-Stele, Fahrradständer, Blumenbeete, Hecke, BUS-Fahne und BUS-Straßenmarkierung mit gelber Bordsteinlinie; gegenüber die Abfahrtseite mit Bank und Pflanzkübel.</p>
+<p><b>Ehrlich bleibt:</b> Google-Satellitenbilder werden aus Lizenzgründen <b>nicht</b> kopiert und keine Pflanze steht vermessen 1:1 an ihrem echten Platz — die Vegetation folgt den echten OSM-Grünflächen, dem Straßennetz und den Kataster-Grundrissen und bildet den Charakter von Fisterra nach (Grünflächen, Gärten, Kiefern, Dünengras), nicht jeden einzelnen Busch aus dem Satellitenbild. Der Campingplatz ist auf der realen Wiese östlich der Bar nach Lars' Beschreibung modelliert (Stellplätze, Zelte und Camper sind Spiel-Design, keine vermessene Anlage), die Bushaltestelle steht an der echten Monbus-Parada und ist im Detail nachgebaut, Fahrzeiten stehen keine im Spiel (Verweis auf monbus.es). Alle Detail-Elemente sind prozedural/eigene Modelle für die Browser-Version — keine fremden Assets, kein Blender-/Unreal-Export; die Zahl der Pflanzen und Fassaden-Details skaliert mit dem Knopf GRAFIK, damit es auf dem Handy flüssig bleibt.</p>
+<h2>Abgleich Eva ↔ Codex (GitHub: Larchu4711/gta-fisterra)</h2>
+    <p>Arbeitsregel von Lars: Eva und Codex gleichen sich über das private Repo <b>Larchu4711/gta-fisterra</b> ab — aktualisierte Sachen werden verglichen, das jeweils Bessere wird übernommen. <b>Keine fremden Assets kopieren:</b> übernommen werden nur eigene Code-Ideen und selbst gebaute Modelle/Texturen; fremde Bilder, Sounds oder Modelle bleiben draußen. Vergleichskriterien: Spielbarkeit (Steuerung, Treffergefühl, NPC-Reaktionen), Dialogtiefe, Performance (FPS auf dem Handy), Grafik/Detail, Fehlerfreiheit. Diese Notiz ist das Übernahme-Protokoll im Spiel; der Repo-Stand selbst wird hier nicht als geprüft behauptet, solange er nicht frisch gelesen wurde.</p>
+    <ul>
+      <li><b>Eva, 19.12.2026 (dieser Build):</b> Waffen-Pickups (Schläger/Pistole/Jagdflinte) mit Munition, Nachladen, Waffen-HUD und Minimap-Markern; Faustkampf-Kombo, Blocken, Trefferanzeige und Schadenszahlen; NPC-KI mit Fliehen/Zurückschlagen/Zu-Boden-Gehen, Zeugen und Sternen; Dialogsystem mit Antwortbäumen und Folgen plus sechs benannte NPCs; Touch-Buttons REDEN/WAFFE/KAMPF/BLOCK. Alles prozedural/eigen, keine Fremd-Assets.</li>
+      <li><b>Eva, 19.12.2026 (Detail-Upgrade):</b> Vegetation (Bäume/Büsche/Hecken/Blumen/Wiesen) auf OSM-Grünflächen, Fassaden-3D-Details (Balkone/Markisen/Türen/Schornsteine/Solar), Straßen/Gehwege mit Markierungen und Möblierung, Campingplatz vor der World Family Bar, ausgebaute Monbus-Bushaltestelle — alles prozedural/eigen, instanziert und grafik-skaliert, für den Repo-Abgleich bereit.</li>
+      <li><b>Codex (Repo-Stand):</b> beim nächsten Abgleich hier eintragen, was die Codex-Version bei Waffen, Prügeleien und Dialogen besser oder schlechter macht (mit Datum und Datei/Commit aus dem Repo).</li>
+      <li><b>Übernommen:</b> noch nichts — erst vergleichen, dann das Bessere übernehmen und hier mit Begründung eintragen (was, von wem, warum besser, Datum).</li>
+    </ul>
+    <h2>Konzept „Fisterra – Mareas“</h2>
+    <p>Die friedliche Open-World-Idee (Pilgerhilfe, Fischlieferung, Bingoabend, Bootstour, Sonnenuntergangsfoto, Wetter mit Nebel/Regen, Katzen, Roller, Olivers Boot, Schnellreise, ES/DE/EN) stammt aus Lars' geteiltem ChatGPT-Konzept. Diese Karte ist seit dem 19.12.2026 die echte Kataster-/OSM-Welt mit allen 1.727 Gebäuden aus der Fisterra-3D-Karte; Leben, Innenräume und Missionen folgen dem Mareas-Konzept. Pub Titanic (Tanzfläche, Unterwasserwand) und A Galería folgen der Prioritätenliste, sind aber ohne belegte Originalansicht stilisiert. Referenzfotos wurden nicht als Texturen verwendet — alle Fassaden sind prozedural gemalt.</p>
+    <h2>Stilisiert — nicht 1:1</h2>
+    <p>Gebäude, Straßen und Küste sind echte Daten (siehe oben); Interieurs sind aus den oben genannten Merkmalen rekonstruiert, keine vermessenen Originale. Möbel, Bilder und Deko sind stilisiert. Das ist bewusst kein AAA-Anspruch: Eine einzelne Browser-Datei ohne Fotogrammetrie und ohne AAA-Asset-Pipeline kann diese Qualität nicht ehrlich versprechen — dafür läuft sie flüssig, mit automatischer Grafik-Skalierung (Knopf GRAFIK, Schatten bleiben immer an).</p>
+    <button class="bigbtn" id="btn-sources-close">Zurück ins Spiel</button>
+  </div>
+</div>
+
+<div class="overlay hidden" id="travel">
+  <div class="panel" style="max-width:560px;background:rgba(8,24,34,.94);border:1px solid rgba(255,210,63,.5);padding:22px 26px;max-height:92vh;overflow-y:auto">
+    <div class="logo"><span class="fist" style="font-size:clamp(30px,7vw,48px)">Schnellreise</span><div class="sub">FISTERRA · M</div></div>
+    <p class="lead">Wohin darf’s gehen? Zu Fuß ankommen, Auto bleibt stehen.</p>
+    <div id="travel-list" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"></div>
+    <button class="ghostbtn" id="btn-travel-close" style="margin:16px 0 0">Schließen</button>
+  </div>
+</div>
+<div class="overlay hidden" id="journal">
+  <div class="panel" style="max-width:640px;background:rgba(8,24,34,.94);border:1px solid rgba(255,210,63,.5);padding:22px 26px;max-height:92vh;overflow-y:auto">
+    <div class="logo"><span class="fist" style="font-size:clamp(30px,7vw,48px)">Tagebuch</span><div class="sub">MISSIONEN &amp; AKTIVITÄTEN · J</div></div>
+    <div id="journal-body" style="font-size:17.5px;line-height:1.45"></div>
+    <button class="bigbtn" id="btn-journal-close">Weiter spielen</button>
+  </div>
+</div>
+
+<div class="overlay hidden" id="scenemap">
+  <div class="panel" style="max-width:700px;background:rgba(8,24,34,.94);border:1px solid rgba(255,210,63,.5);padding:22px 26px;max-height:92vh;overflow-y:auto">
+    <div class="logo"><span class="fist" style="font-size:clamp(28px,7vw,46px)">Szenen-Karte</span><div class="sub">LAYOUT · NORD → SÜD</div></div>
+    <p style="font-size:16.5px;line-height:1.4">Spawn an der Avenida da Coruña (26,−30), Blick Nordost. Reihenfolge, Seite, grobe Distanz ab Spawn und Kamera an jedem Schlüsselpunkt — so ist die Szene kartiert und gebaut. Antippen = Schnellreise mit passender Kamera.</p>
+    <div id="scenemap-list" style="display:grid;gap:7px"></div>
+    <button class="bigbtn" id="btn-scenemap-close" style="margin-top:16px">Zurück ins Spiel</button>
+  </div>
+</div>
+
+<div class="overlay hidden" id="pause">
+  <div class="panel">
+    <div class="logo"><span class="fist" style="font-size:clamp(36px,8vw,60px)">Pause</span>
+      <div class="sub">FISTERRA WARTET</div></div>
+    <p class="lead" id="pause-stats"></p>
+    <button class="bigbtn" id="btn-resume">Weiter</button>
+    <button class="ghostbtn" id="btn-restart">Neustart</button>
+  </div>
+</div>
+
+<div class="overlay hidden" id="wasted">
+  <div class="panel" style="text-align:center">
+    <h1 id="wasted-title">Verhaftet</h1>
+    <p id="wasted-text"></p>
+    <button class="bigbtn" id="btn-respawn">Am Hafen weiter</button>
+  </div>
+</div>
+
+<script src="assets/three.min.js"></script>
+<script src="assets/realmap.js"></script>
+<script src="assets/buildings-geojson.js"></script>
+<script src="assets/buildings-roof.js"></script>
+<script>
+"use strict";
+window.addEventListener("error",function(e){
+  var d=document.getElementById("toast");
+  if(d){d.textContent="Fehler: "+e.message;d.style.opacity=1;}
+});
+</script>
+<script src="assets/game.js"></script>
+</body>
+</html>
