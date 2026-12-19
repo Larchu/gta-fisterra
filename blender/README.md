@@ -28,3 +28,12 @@ Gelände ist flach. Koordinaten: Ursprung 42.9073,-9.2631, 1 Einheit = 1 m.
 8 Innenräume) werden im Browser-Spiel GTA Fisterra an echten Positionen geladen.
 Binäre GLBs lassen sich über den GitHub-Connector nicht pushen (nur UTF-8);
 sie liegen lokal im Blender-Paket und im Space.
+
+## Korrektur 2026-12-20
+
+- Gebäude stehen nicht mehr auf der Straße: Die Lokal-Schalen wurden auf die
+  Grundrisse zurückgesetzt, der Asphalt endet jetzt an den Fassaden.
+- Die Innenraum-Kamera bleibt im Raum und unter der Decke.
+
+Hinweis: Binäre GLBs und der 39-MB-Build sind über den GitHub-Connector nicht
+pushbar (nur Text/UTF-8); hier steht nur dieser Korrektur-Hinweis.
