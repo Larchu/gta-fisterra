@@ -1,0 +1,1724 @@
+{
+  "project": "GTA Fisterra characters",
+  "units": "metres",
+  "glb_orientation": "Y up, character faces +Z, feet at y=0",
+  "animation": "No armature/skinning. Joint objects with pivots on the joints: root>pelvis>torso>head, armL_upper>armL_lower>handL (same R), legL_upper>legL_lower>footL (same R). In GLB space limb swing and elbow/knee bend are rotation.x, head turn rotation.y, nod rotation.x. Rest pose: arms down, slight A-stance.",
+  "source": "Procedural Blender Python (scripts/build_characters.py); flat materials, no external textures or copied assets",
+  "characters": [
+    {
+      "name": "player",
+      "file": "player.glb",
+      "description": "Spielerfigur: dunkle Jacke, Jeans, Sneakers, kurzer Bart",
+      "height_m": 1.75,
+      "triangles": 5675,
+      "objects": [
+        {
+          "name": "player",
+          "parent": null,
+          "pivot_blender_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "pelvis",
+          "parent": "player",
+          "pivot_blender_m": [
+            0.0,
+            0.0,
+            0.91
+          ]
+        },
+        {
+          "name": "torso",
+          "parent": "pelvis",
+          "pivot_blender_m": [
+            0.0,
+            0.0,
+            0.91
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "torso",
+          "pivot_blender_m": [
+            0.0,
+            -0.0,
+            1.4963
+          ]
+        },
+        {
+          "name": "armL_upper",
+          "parent": "torso",
+          "pivot_blender_m": [
+            0.198,
+            0.0,
+            1.4438
+          ]
+        },
+        {
+          "name": "armL_lower",
+          "parent": "armL_upper",
+          "pivot_blender_m": [
+            0.236,
+            -0.008,
+            1.1532
+          ]
+        },
+        {
+          "name": "handL",
+          "parent": "armL_lower",
+          "pivot_blender_m": [
+            0.248,
+            -0.046,
+            0.8908
+          ]
+        },
+        {
+          "name": "armR_upper",
+          "parent": "torso",
+          "pivot_blender_m": [
+            -0.198,
+            0.0,
+            1.4438
+          ]
+        },
+        {
+          "name": "armR_lower",
+          "parent": "armR_upper",
+          "pivot_blender_m": [
+            -0.236,
+            -0.008,
+            1.1532
+          ]
+        },
+        {
+          "name": "handR",
+          "parent": "armR_lower",
+          "pivot_blender_m": [
+            -0.248,
+            -0.046,
+            0.8908
+          ]
+        },
+        {
+          "name": "legL_upper",
+          "parent": "pelvis",
+          "pivot_blender_m": [
+            0.092,
+            0.0,
+            0.91
+          ]
+        },
+        {
+          "name": "legL_lower",
+          "parent": "legL_upper",
+          "pivot_blender_m": [
+            0.098,
+            -0.006,
+            0.4812
+          ]
+        },
+        {
+          "name": "footL",
+          "parent": "legL_lower",
+          "pivot_blender_m": [
+            0.104,
+            0.008,
+            0.091
+          ]
+        },
+        {
+          "name": "legR_upper",
+          "parent": "pelvis",
+          "pivot_blender_m": [
+            -0.092,
+            0.0,
+            0.91
+          ]
+        },
+        {
+          "name": "legR_lower",
+          "parent": "legR_upper",
+          "pivot_blender_m": [
+            -0.098,
+            -0.006,
+            0.4812
+          ]
+        },
+        {
+          "name": "footR",
+          "parent": "legR_lower",
+          "pivot_blender_m": [
+            -0.104,
+            0.008,
+            0.091
+          ]
+        }
+      ],
+      "joints": [
+        "pelvis",
+        "torso",
+        "head",
+        "armL_upper",
+        "armL_lower",
+        "handL",
+        "armR_upper",
+        "armR_lower",
+        "handR",
+        "legL_upper",
+        "legL_lower",
+        "footL",
+        "legR_upper",
+        "legR_lower",
+        "footR"
+      ],
+      "bytes": 191784,
+      "triangles_glb": 5675,
+      "glb_nodes": [
+        "footL",
+        "legL_lower",
+        "legL_upper",
+        "footR",
+        "legR_lower",
+        "legR_upper",
+        "handL",
+        "armL_lower",
+        "armL_upper",
+        "handR",
+        "armR_lower",
+        "armR_upper",
+        "head",
+        "torso",
+        "pelvis",
+        "player"
+      ],
+      "bounds_m": {
+        "min": [
+          -0.298,
+          0.0,
+          -0.121
+        ],
+        "max": [
+          0.299,
+          1.786,
+          0.172
+        ]
+      }
+    },
+    {
+      "name": "pilgrim_m",
+      "file": "pilgrim_m.glb",
+      "description": "Pilger: Schlapphut, Sonnenbrille, grosser Rucksack mit Muschel, zwei Stoecke, Shorts, Wanderstiefel",
+      "height_m": 1.76,
+      "triangles": 7849,
+      "objects": [
+        {
+          "name": "pilgrim_m",
+          "parent": null,
+          "pivot_blender_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "pelvis",
+          "parent": "pilgrim_m",
+          "pivot_blender_m": [
+            0.0,
+            0.0,
+            0.9152
+          ]
+        },
+        {
+          "name": "torso",
+          "parent": "pelvis",
+          "pivot_blender_m": [
+            0.0,
+            0.0,
+            0.9152
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "torso",
+          "pivot_blender_m": [
+            0.0,
+            -0.0206,
+            1.5044
+          ]
+        },
+        {
+          "name": "armL_upper",
+          "parent": "torso",
+          "pivot_blender_m": [
+            0.198,
+            -0.0188,
+            1.4517
+          ]
+        },
+        {
+          "name": "armL_lower",
+          "parent": "armL_upper",
+          "pivot_blender_m": [
+            0.236,
+            -0.0268,
+            1.1595
+          ]
+        },
+        {
+          "name": "handL",
+          "parent": "armL_lower",
+          "pivot_blender_m": [
+            0.248,
+            -0.0648,
+            0.8955
+          ]
+        },
+        {
+          "name": "armR_upper",
+          "parent": "torso",
+          "pivot_blender_m": [
+            -0.198,
+            -0.0188,
+            1.4517
+          ]
+        },
+        {
+          "name": "armR_lower",
+          "parent": "armR_upper",
+          "pivot_blender_m": [
+            -0.236,
+            -0.0268,
+            1.1595
+          ]
+        },
+        {
+          "name": "handR",
+          "parent": "armR_lower",
+          "pivot_blender_m": [
+            -0.248,
+            -0.0648,
+            0.8955
+          ]
+        },
+        {
+          "name": "legL_upper",
+          "parent": "pelvis",
+          "pivot_blender_m": [
+            0.092,
+            0.0,
+            0.9152
+          ]
+        },
+        {
+          "name": "legL_lower",
+          "parent": "legL_upper",
+          "pivot_blender_m": [
+            0.098,
+            -0.006,
+            0.484
+          ]
+        },
+        {
+          "name": "footL",
+          "parent": "legL_lower",
+          "pivot_blender_m": [
+            0.104,
+            0.008,
+            0.0915
+          ]
+        },
+        {
+          "name": "legR_upper",
+          "parent": "pelvis",
+          "pivot_blender_m": [
+            -0.092,
+            0.0,
+            0.9152
+          ]
+        },
+        {
+          "name": "legR_lower",
+          "parent": "legR_upper",
+          "pivot_blender_m": [
+            -0.098,
+            -0.006,
+            0.484
+          ]
+        },
+        {
+          "name": "footR",
+          "parent": "legR_lower",
+          "pivot_blender_m": [
+            -0.104,
+            0.008,
+            0.0915
+          ]
+        },
+        {
+          "name": "backpack",
+          "parent": "torso",
+          "pivot_blender_m": [
+            0.0,
+            0.1925,
+            1.2105
+          ]
+        },
+        {
+          "name": "poleL",
+          "parent": "handL",
+          "pivot_blender_m": [
+            0.248,
+            -0.0708,
+            0.8405
+          ]
+        },
+        {
+          "name": "poleR",
+          "parent": "handR",
+          "pivot_blender_m": [
+            -0.248,
+            -0.0708,
+            0.8405
+          ]
+        }
+      ],
+      "joints": [
+        "pelvis",
+        "torso",
+        "head",
+        "armL_upper",
+        "armL_lower",
+        "handL",
+        "armR_upper",
+        "armR_lower",
+        "handR",
+        "legL_upper",
+        "legL_lower",
+        "footL",
+        "legR_upper",
+        "legR_lower",
+        "footR",
+        "backpack",
+        "poleL",
+        "poleR"
+      ],
+      "bytes": 264428,
+      "triangles_glb": 7849,
+      "glb_nodes": [
+        "footL",
+        "legL_lower",
+        "legL_upper",
+        "footR",
+        "legR_lower",
+        "legR_upper",
+        "poleL",
+        "handL",
+        "armL_lower",
+        "armL_upper",
+        "poleR",
+        "handR",
+        "armR_lower",
+        "armR_upper",
+        "backpack",
+        "head",
+        "torso",
+        "pelvis",
+        "pilgrim_m"
+      ],
+      "bounds_m": {
+        "min": [
+          -0.417,
+          -0.006,
+          -0.395
+        ],
+        "max": [
+          0.417,
+          1.799,
+          0.417
+        ]
+      }
+    },
+    {
+      "name": "pilgrim_f",
+      "file": "pilgrim_f.glb",
+      "description": "Pilgerin: Pferdeschwanz, Kappe, Rucksack mit Muschel, Stoecke, Leggings",
+      "height_m": 1.68,
+      "triangles": 7305,
+      "objects": [
+        {
+          "name": "pilgrim_f",
+          "parent": null,
+          "pivot_blender_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "pelvis",
+          "parent": "pilgrim_f",
+          "pivot_blender_m": [
+            0.0,
+            0.0,
+            0.8736
+          ]
+        },
+        {
+          "name": "torso",
+          "parent": "pelvis",
+          "pivot_blender_m": [
+            0.0,
+            0.0,
+            0.8736
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "torso",
+          "pivot_blender_m": [
+            0.0,
+            -0.0169,
+            1.4361
+          ]
+        },
+        {
+          "name": "armL_upper",
+          "parent": "torso",
+          "pivot_blender_m": [
+            0.172,
+            -0.0154,
+            1.3858
+          ]
+        },
+        {
+          "name": "armL_lower",
+          "parent": "armL_upper",
+          "pivot_blender_m": [
+            0.21,
+            -0.0234,
+            1.1069
+          ]
+        },
+        {
+          "name": "handL",
+          "parent": "armL_lower",
+          "pivot_blender_m": [
+            0.222,
+            -0.0614,
+            0.8549
+          ]
+        },
+        {
+          "name": "armR_upper",
+          "parent": "torso",
+          "pivot_blender_m": [
+            -0.172,
+            -0.0154,
+            1.3858
+          ]
+        },
+        {
+          "name": "armR_lower",
+          "parent": "armR_upper",
+          "pivot_blender_m": [
+            -0.21,
+            -0.0234,
+            1.1069
+          ]
+        },
+        {
+          "name": "handR",
+          "parent": "armR_lower",
+          "pivot_blender_m": [
+            -0.222,
+            -0.0614,
+            0.8549
+          ]
+        },
+        {
+          "name": "legL_upper",
+          "parent": "pelvis",
+          "pivot_blender_m": [
+            0.098,
+            0.0,
+            0.8736
+          ]
+        },
+        {
+          "name": "legL_lower",
+          "parent": "legL_upper",
+          "pivot_blender_m": [
+            0.104,
+            -0.006,
+            0.462
+          ]
+        },
+        {
+          "name": "footL",
+          "parent": "legL_lower",
+          "pivot_blender_m": [
+            0.11,
+            0.008,
+            0.0874
+          ]
+        },
+        {
+          "name": "legR_upper",
+          "parent": "pelvis",
+          "pivot_blender_m": [
+            -0.098,
+            0.0,
+            0.8736
+          ]
+        },
+        {
+          "name": "legR_lower",
+          "parent": "legR_upper",
+          "pivot_blender_m": [
+            -0.104,
+            -0.006,
+            0.462
+          ]
+        },
+        {
+          "name": "footR",
+          "parent": "legR_lower",
+          "pivot_blender_m": [
+            -0.11,
+            0.008,
+            0.0874
+          ]
+        },
+        {
+          "name": "backpack",
+          "parent": "torso",
+          "pivot_blender_m": [
+            0.0,
+            0.1735,
+            1.1551
+          ]
+        },
+        {
+          "name": "poleL",
+          "parent": "handL",
+          "pivot_blender_m": [
+            0.222,
+            -0.0674,
+            0.7999
+          ]
+        },
+        {
+          "name": "poleR",
+          "parent": "handR",
+          "pivot_blender_m": [
+            -0.222,
+            -0.0674,
+            0.7999
+          ]
+        }
+      ],
+      "joints": [
+        "pelvis",
+        "torso",
+        "head",
+        "armL_upper",
+        "armL_lower",
+        "handL",
+        "armR_upper",
+        "armR_lower",
+        "handR",
+        "legL_upper",
+        "legL_lower",
+        "footL",
+        "legR_upper",
+        "legR_lower",
+        "footR",
+        "backpack",
+        "poleL",
+        "poleR"
+      ],
+      "bytes": 250548,
+      "triangles_glb": 7305,
+      "glb_nodes": [
+        "footL",
+        "legL_lower",
+        "legL_upper",
+        "footR",
+        "legR_lower",
+        "legR_upper",
+        "poleL",
+        "handL",
+        "armL_lower",
+        "armL_upper",
+        "poleR",
+        "handR",
+        "armR_lower",
+        "armR_upper",
+        "backpack",
+        "head",
+        "torso",
+        "pelvis",
+        "pilgrim_f"
+      ],
+      "bounds_m": {
+        "min": [
+          -0.391,
+          -0.006,
+          -0.356
+        ],
+        "max": [
+          0.391,
+          1.716,
+          0.414
+        ]
+      }
+    },
+    {
+      "name": "local_m",
+      "file": "local_m.glb",
+      "description": "Einheimischer: Schiebermuetze, senfgelber Pullover, braune Hose",
+      "height_m": 1.73,
+      "triangles": 6005,
+      "objects": [
+        {
+          "name": "local_m",
+          "parent": null,
+          "pivot_blender_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "pelvis",
+          "parent": "local_m",
+          "pivot_blender_m": [
+            0.0,
+            0.0,
+            0.8996
+          ]
+        },
+        {
+          "name": "torso",
+          "parent": "pelvis",
+          "pivot_blender_m": [
+            0.0,
+            0.0,
+            0.8996
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "torso",
+          "pivot_blender_m": [
+            0.0,
+            0.0,
+            1.4792
+          ]
+        },
+        {
+          "name": "armL_upper",
+          "parent": "torso",
+          "pivot_blender_m": [
+            0.2059,
+            0.0,
+            1.4273
+          ]
+        },
+        {
+          "name": "armL_lower",
+          "parent": "armL_upper",
+          "pivot_blender_m": [
+            0.2439,
+            -0.008,
+            1.1401
+          ]
+        },
+        {
+          "name": "handL",
+          "parent": "armL_lower",
+          "pivot_blender_m": [
+            0.2559,
+            -0.046,
+            0.8806
+          ]
+        },
+        {
+          "name": "armR_upper",
+          "parent": "torso",
+          "pivot_blender_m": [
+            -0.2059,
+            0.0,
+            1.4273
+          ]
+        },
+        {
+          "name": "armR_lower",
+          "parent": "armR_upper",
+          "pivot_blender_m": [
+            -0.2439,
+            -0.008,
+            1.1401
+          ]
+        },
+        {
+          "name": "handR",
+          "parent": "armR_lower",
+          "pivot_blender_m": [
+            -0.2559,
+            -0.046,
+            0.8806
+          ]
+        },
+        {
+          "name": "legL_upper",
+          "parent": "pelvis",
+          "pivot_blender_m": [
+            0.0957,
+            0.0,
+            0.8996
+          ]
+        },
+        {
+          "name": "legL_lower",
+          "parent": "legL_upper",
+          "pivot_blender_m": [
+            0.1017,
+            -0.006,
+            0.4757
+          ]
+        },
+        {
+          "name": "footL",
+          "parent": "legL_lower",
+          "pivot_blender_m": [
+            0.1077,
+            0.008,
+            0.09
+          ]
+        },
+        {
+          "name": "legR_upper",
+          "parent": "pelvis",
+          "pivot_blender_m": [
+            -0.0957,
+            0.0,
+            0.8996
+          ]
+        },
+        {
+          "name": "legR_lower",
+          "parent": "legR_upper",
+          "pivot_blender_m": [
+            -0.1017,
+            -0.006,
+            0.4757
+          ]
+        },
+        {
+          "name": "footR",
+          "parent": "legR_lower",
+          "pivot_blender_m": [
+            -0.1077,
+            0.008,
+            0.09
+          ]
+        }
+      ],
+      "joints": [
+        "pelvis",
+        "torso",
+        "head",
+        "armL_upper",
+        "armL_lower",
+        "handL",
+        "armR_upper",
+        "armR_lower",
+        "handR",
+        "legL_upper",
+        "legL_lower",
+        "footL",
+        "legR_upper",
+        "legR_lower",
+        "footR"
+      ],
+      "bytes": 199116,
+      "triangles_glb": 6005,
+      "glb_nodes": [
+        "footL",
+        "legL_lower",
+        "legL_upper",
+        "footR",
+        "legR_lower",
+        "legR_upper",
+        "handL",
+        "armL_lower",
+        "armL_upper",
+        "handR",
+        "armR_lower",
+        "armR_upper",
+        "head",
+        "torso",
+        "pelvis",
+        "local_m"
+      ],
+      "bounds_m": {
+        "min": [
+          -0.307,
+          0.0,
+          -0.133
+        ],
+        "max": [
+          0.307,
+          1.766,
+          0.172
+        ]
+      }
+    },
+    {
+      "name": "local_f",
+      "file": "local_f.glb",
+      "description": "Einheimische: Dutt, bordeauxroter Mantel, Schal, Rock, Handtasche",
+      "height_m": 1.65,
+      "triangles": 6867,
+      "objects": [
+        {
+          "name": "local_f",
+          "parent": null,
+          "pivot_blender_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "pelvis",
+          "parent": "local_f",
+          "pivot_blender_m": [
+            0.0,
+            0.0,
+            0.858
+          ]
+        },
+        {
+          "name": "torso",
+          "parent": "pelvis",
+          "pivot_blender_m": [
+            0.0,
+            0.0,
+            0.858
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "torso",
+          "pivot_blender_m": [
+            0.0,
+            -0.0,
+            1.4108
+          ]
+        },
+        {
+          "name": "armL_upper",
+          "parent": "torso",
+          "pivot_blender_m": [
+            0.172,
+            0.0,
+            1.3613
+          ]
+        },
+        {
+          "name": "armL_lower",
+          "parent": "armL_upper",
+          "pivot_blender_m": [
+            0.21,
+            -0.008,
+            1.0874
+          ]
+        },
+        {
+          "name": "handL",
+          "parent": "armL_lower",
+          "pivot_blender_m": [
+            0.222,
+            -0.046,
+            0.8399
+          ]
+        },
+        {
+          "name": "armR_upper",
+          "parent": "torso",
+          "pivot_blender_m": [
+            -0.172,
+            0.0,
+            1.3613
+          ]
+        },
+        {
+          "name": "armR_lower",
+          "parent": "armR_upper",
+          "pivot_blender_m": [
+            -0.21,
+            -0.008,
+            1.0874
+          ]
+        },
+        {
+          "name": "handR",
+          "parent": "armR_lower",
+          "pivot_blender_m": [
+            -0.222,
+            -0.046,
+            0.8399
+          ]
+        },
+        {
+          "name": "legL_upper",
+          "parent": "pelvis",
+          "pivot_blender_m": [
+            0.098,
+            0.0,
+            0.858
+          ]
+        },
+        {
+          "name": "legL_lower",
+          "parent": "legL_upper",
+          "pivot_blender_m": [
+            0.104,
+            -0.006,
+            0.4538
+          ]
+        },
+        {
+          "name": "footL",
+          "parent": "legL_lower",
+          "pivot_blender_m": [
+            0.11,
+            0.008,
+            0.0858
+          ]
+        },
+        {
+          "name": "legR_upper",
+          "parent": "pelvis",
+          "pivot_blender_m": [
+            -0.098,
+            0.0,
+            0.858
+          ]
+        },
+        {
+          "name": "legR_lower",
+          "parent": "legR_upper",
+          "pivot_blender_m": [
+            -0.104,
+            -0.006,
+            0.4538
+          ]
+        },
+        {
+          "name": "footR",
+          "parent": "legR_lower",
+          "pivot_blender_m": [
+            -0.11,
+            0.008,
+            0.0858
+          ]
+        },
+        {
+          "name": "handbag",
+          "parent": "torso",
+          "pivot_blender_m": [
+            0.267,
+            -0.01,
+            0.798
+          ]
+        }
+      ],
+      "joints": [
+        "pelvis",
+        "torso",
+        "head",
+        "armL_upper",
+        "armL_lower",
+        "handL",
+        "armR_upper",
+        "armR_lower",
+        "handR",
+        "legL_upper",
+        "legL_lower",
+        "footL",
+        "legR_upper",
+        "legR_lower",
+        "footR",
+        "handbag"
+      ],
+      "bytes": 225496,
+      "triangles_glb": 6867,
+      "glb_nodes": [
+        "footL",
+        "legL_lower",
+        "legL_upper",
+        "footR",
+        "legR_lower",
+        "legR_upper",
+        "handL",
+        "armL_lower",
+        "armL_upper",
+        "handR",
+        "armR_lower",
+        "armR_upper",
+        "handbag",
+        "head",
+        "torso",
+        "pelvis",
+        "local_f"
+      ],
+      "bounds_m": {
+        "min": [
+          -0.267,
+          0.0,
+          -0.193
+        ],
+        "max": [
+          0.329,
+          1.684,
+          0.193
+        ]
+      }
+    },
+    {
+      "name": "fisher",
+      "file": "fisher.glb",
+      "description": "Fischer: gelbes Oelzeug mit Latz, Suedwester, gruene Gummistiefel, Reflexstreifen, Handschuhe",
+      "height_m": 1.78,
+      "triangles": 6823,
+      "objects": [
+        {
+          "name": "fisher",
+          "parent": null,
+          "pivot_blender_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "pelvis",
+          "parent": "fisher",
+          "pivot_blender_m": [
+            0.0,
+            0.0,
+            0.9256
+          ]
+        },
+        {
+          "name": "torso",
+          "parent": "pelvis",
+          "pivot_blender_m": [
+            0.0,
+            0.0,
+            0.9256
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "torso",
+          "pivot_blender_m": [
+            0.0,
+            -0.0,
+            1.5219
+          ]
+        },
+        {
+          "name": "armL_upper",
+          "parent": "torso",
+          "pivot_blender_m": [
+            0.2178,
+            0.0,
+            1.4685
+          ]
+        },
+        {
+          "name": "armL_lower",
+          "parent": "armL_upper",
+          "pivot_blender_m": [
+            0.2558,
+            -0.008,
+            1.173
+          ]
+        },
+        {
+          "name": "handL",
+          "parent": "armL_lower",
+          "pivot_blender_m": [
+            0.2678,
+            -0.046,
+            0.906
+          ]
+        },
+        {
+          "name": "armR_upper",
+          "parent": "torso",
+          "pivot_blender_m": [
+            -0.2178,
+            0.0,
+            1.4685
+          ]
+        },
+        {
+          "name": "armR_lower",
+          "parent": "armR_upper",
+          "pivot_blender_m": [
+            -0.2558,
+            -0.008,
+            1.173
+          ]
+        },
+        {
+          "name": "handR",
+          "parent": "armR_lower",
+          "pivot_blender_m": [
+            -0.2678,
+            -0.046,
+            0.906
+          ]
+        },
+        {
+          "name": "legL_upper",
+          "parent": "pelvis",
+          "pivot_blender_m": [
+            0.1012,
+            0.0,
+            0.9256
+          ]
+        },
+        {
+          "name": "legL_lower",
+          "parent": "legL_upper",
+          "pivot_blender_m": [
+            0.1072,
+            -0.006,
+            0.4895
+          ]
+        },
+        {
+          "name": "footL",
+          "parent": "legL_lower",
+          "pivot_blender_m": [
+            0.1132,
+            0.008,
+            0.0926
+          ]
+        },
+        {
+          "name": "legR_upper",
+          "parent": "pelvis",
+          "pivot_blender_m": [
+            -0.1012,
+            0.0,
+            0.9256
+          ]
+        },
+        {
+          "name": "legR_lower",
+          "parent": "legR_upper",
+          "pivot_blender_m": [
+            -0.1072,
+            -0.006,
+            0.4895
+          ]
+        },
+        {
+          "name": "footR",
+          "parent": "legR_lower",
+          "pivot_blender_m": [
+            -0.1132,
+            0.008,
+            0.0926
+          ]
+        }
+      ],
+      "joints": [
+        "pelvis",
+        "torso",
+        "head",
+        "armL_upper",
+        "armL_lower",
+        "handL",
+        "armR_upper",
+        "armR_lower",
+        "handR",
+        "legL_upper",
+        "legL_lower",
+        "footL",
+        "legR_upper",
+        "legR_lower",
+        "footR"
+      ],
+      "bytes": 215708,
+      "triangles_glb": 6823,
+      "glb_nodes": [
+        "footL",
+        "legL_lower",
+        "legL_upper",
+        "footR",
+        "legR_lower",
+        "legR_upper",
+        "handL",
+        "armL_lower",
+        "armL_upper",
+        "handR",
+        "armR_lower",
+        "armR_upper",
+        "head",
+        "torso",
+        "pelvis",
+        "fisher"
+      ],
+      "bounds_m": {
+        "min": [
+          -0.321,
+          -0.0,
+          -0.213
+        ],
+        "max": [
+          0.321,
+          1.821,
+          0.172
+        ]
+      }
+    },
+    {
+      "name": "child",
+      "file": "child.glb",
+      "description": "Kind: Kappe rueckwaerts, gruener Hoodie, Shorts, kleiner Rucksack",
+      "height_m": 1.2,
+      "triangles": 7303,
+      "objects": [
+        {
+          "name": "child",
+          "parent": null,
+          "pivot_blender_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "pelvis",
+          "parent": "child",
+          "pivot_blender_m": [
+            0.0,
+            0.0,
+            0.6
+          ]
+        },
+        {
+          "name": "torso",
+          "parent": "pelvis",
+          "pivot_blender_m": [
+            0.0,
+            0.0,
+            0.6
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "torso",
+          "pivot_blender_m": [
+            0.0,
+            -0.0,
+            0.984
+          ]
+        },
+        {
+          "name": "armL_upper",
+          "parent": "torso",
+          "pivot_blender_m": [
+            0.132,
+            0.0,
+            0.954
+          ]
+        },
+        {
+          "name": "armL_lower",
+          "parent": "armL_upper",
+          "pivot_blender_m": [
+            0.17,
+            -0.008,
+            0.7764
+          ]
+        },
+        {
+          "name": "handL",
+          "parent": "armL_lower",
+          "pivot_blender_m": [
+            0.182,
+            -0.046,
+            0.618
+          ]
+        },
+        {
+          "name": "armR_upper",
+          "parent": "torso",
+          "pivot_blender_m": [
+            -0.132,
+            0.0,
+            0.954
+          ]
+        },
+        {
+          "name": "armR_lower",
+          "parent": "armR_upper",
+          "pivot_blender_m": [
+            -0.17,
+            -0.008,
+            0.7764
+          ]
+        },
+        {
+          "name": "handR",
+          "parent": "armR_lower",
+          "pivot_blender_m": [
+            -0.182,
+            -0.046,
+            0.618
+          ]
+        },
+        {
+          "name": "legL_upper",
+          "parent": "pelvis",
+          "pivot_blender_m": [
+            0.068,
+            0.0,
+            0.6
+          ]
+        },
+        {
+          "name": "legL_lower",
+          "parent": "legL_upper",
+          "pivot_blender_m": [
+            0.074,
+            -0.006,
+            0.312
+          ]
+        },
+        {
+          "name": "footL",
+          "parent": "legL_lower",
+          "pivot_blender_m": [
+            0.08,
+            0.008,
+            0.0624
+          ]
+        },
+        {
+          "name": "legR_upper",
+          "parent": "pelvis",
+          "pivot_blender_m": [
+            -0.068,
+            0.0,
+            0.6
+          ]
+        },
+        {
+          "name": "legR_lower",
+          "parent": "legR_upper",
+          "pivot_blender_m": [
+            -0.074,
+            -0.006,
+            0.312
+          ]
+        },
+        {
+          "name": "footR",
+          "parent": "legR_lower",
+          "pivot_blender_m": [
+            -0.08,
+            0.008,
+            0.0624
+          ]
+        },
+        {
+          "name": "backpack",
+          "parent": "torso",
+          "pivot_blender_m": [
+            0.0,
+            0.1346,
+            0.797
+          ]
+        }
+      ],
+      "joints": [
+        "pelvis",
+        "torso",
+        "head",
+        "armL_upper",
+        "armL_lower",
+        "handL",
+        "armR_upper",
+        "armR_lower",
+        "handR",
+        "legL_upper",
+        "legL_lower",
+        "footL",
+        "legR_upper",
+        "legR_lower",
+        "footR",
+        "backpack"
+      ],
+      "bytes": 238932,
+      "triangles_glb": 7303,
+      "glb_nodes": [
+        "footL",
+        "legL_lower",
+        "legL_upper",
+        "footR",
+        "legR_lower",
+        "legR_upper",
+        "handL",
+        "armL_lower",
+        "armL_upper",
+        "handR",
+        "armR_lower",
+        "armR_upper",
+        "backpack",
+        "head",
+        "torso",
+        "pelvis",
+        "child"
+      ],
+      "bounds_m": {
+        "min": [
+          -0.207,
+          0.0,
+          -0.221
+        ],
+        "max": [
+          0.208,
+          1.232,
+          0.122
+        ]
+      }
+    },
+    {
+      "name": "elder",
+      "file": "elder.glb",
+      "description": "Aeltere Dame: grauer Dutt, Brille, Strickjacke, langer Rock, Gehstock, Perlenkette",
+      "height_m": 1.62,
+      "triangles": 6127,
+      "objects": [
+        {
+          "name": "elder",
+          "parent": null,
+          "pivot_blender_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "pelvis",
+          "parent": "elder",
+          "pivot_blender_m": [
+            0.0,
+            0.0,
+            0.8424
+          ]
+        },
+        {
+          "name": "torso",
+          "parent": "pelvis",
+          "pivot_blender_m": [
+            0.0,
+            0.0,
+            0.8424
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "torso",
+          "pivot_blender_m": [
+            0.0,
+            -0.0704,
+            1.3805
+          ]
+        },
+        {
+          "name": "armL_upper",
+          "parent": "torso",
+          "pivot_blender_m": [
+            0.172,
+            -0.0641,
+            1.3323
+          ]
+        },
+        {
+          "name": "armL_lower",
+          "parent": "armL_upper",
+          "pivot_blender_m": [
+            0.21,
+            -0.0721,
+            1.0634
+          ]
+        },
+        {
+          "name": "handL",
+          "parent": "armL_lower",
+          "pivot_blender_m": [
+            0.222,
+            -0.1101,
+            0.8204
+          ]
+        },
+        {
+          "name": "armR_upper",
+          "parent": "torso",
+          "pivot_blender_m": [
+            -0.172,
+            -0.0641,
+            1.3323
+          ]
+        },
+        {
+          "name": "armR_lower",
+          "parent": "armR_upper",
+          "pivot_blender_m": [
+            -0.21,
+            -0.0721,
+            1.0634
+          ]
+        },
+        {
+          "name": "handR",
+          "parent": "armR_lower",
+          "pivot_blender_m": [
+            -0.222,
+            -0.1101,
+            0.8204
+          ]
+        },
+        {
+          "name": "legL_upper",
+          "parent": "pelvis",
+          "pivot_blender_m": [
+            0.098,
+            0.0,
+            0.8424
+          ]
+        },
+        {
+          "name": "legL_lower",
+          "parent": "legL_upper",
+          "pivot_blender_m": [
+            0.104,
+            -0.006,
+            0.4455
+          ]
+        },
+        {
+          "name": "footL",
+          "parent": "legL_lower",
+          "pivot_blender_m": [
+            0.11,
+            0.008,
+            0.0842
+          ]
+        },
+        {
+          "name": "legR_upper",
+          "parent": "pelvis",
+          "pivot_blender_m": [
+            -0.098,
+            0.0,
+            0.8424
+          ]
+        },
+        {
+          "name": "legR_lower",
+          "parent": "legR_upper",
+          "pivot_blender_m": [
+            -0.104,
+            -0.006,
+            0.4455
+          ]
+        },
+        {
+          "name": "footR",
+          "parent": "legR_lower",
+          "pivot_blender_m": [
+            -0.11,
+            0.008,
+            0.0842
+          ]
+        },
+        {
+          "name": "cane",
+          "parent": "handR",
+          "pivot_blender_m": [
+            -0.222,
+            -0.1201,
+            0.7604
+          ]
+        }
+      ],
+      "joints": [
+        "pelvis",
+        "torso",
+        "head",
+        "armL_upper",
+        "armL_lower",
+        "handL",
+        "armR_upper",
+        "armR_lower",
+        "handR",
+        "legL_upper",
+        "legL_lower",
+        "footL",
+        "legR_upper",
+        "legR_lower",
+        "footR",
+        "cane"
+      ],
+      "bytes": 200564,
+      "triangles_glb": 6127,
+      "glb_nodes": [
+        "footL",
+        "legL_lower",
+        "legL_upper",
+        "footR",
+        "legR_lower",
+        "legR_upper",
+        "handL",
+        "armL_lower",
+        "armL_upper",
+        "cane",
+        "handR",
+        "armR_lower",
+        "armR_upper",
+        "head",
+        "torso",
+        "pelvis",
+        "elder"
+      ],
+      "bounds_m": {
+        "min": [
+          -0.336,
+          -0.007,
+          -0.193
+        ],
+        "max": [
+          0.271,
+          1.649,
+          0.355
+        ]
+      }
+    }
+  ]
+}
